@@ -2,20 +2,49 @@
     "name": "konekt/merit-aktiva-for-woocommerce",
     "description": "Integration with Merit Aktiva and WooCommerce for automatic data exchange.",
     "type": "wordpress-plugin",
+    "license": "GPL-3.0-or-later",
     "authors": [
         {
             "name": "Konekt OÜ",
             "email": "info@konekt.ee"
         }
     ],
-    "minimum-stability": "dev",
+    "minimum-stability": "stable",
     "repositories": [
         {
             "type": "vcs",
             "url": "https://github.com/skyverge/wc-plugin-framework"
         }
     ],
-    "require" : {
-        "skyverge/wc-plugin-framework": "6.2.4"
+    "require": {
+        "php": ">=7.4",
+        "skyverge/wc-plugin-framework": "6.2.5"
+    },
+    "require-dev": {
+        "brain/monkey": "^2.6",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+        "phpcompatibility/php-compatibility": "dev-develop@dev",
+        "phpunit/phpunit": "^9.6",
+        "squizlabs/php_codesniffer": "^3.13 || ^4.0",
+        "yoast/phpunit-polyfills": "^2.0"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Konekt\\WooCommerce\\Merit_Aktiva\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "platform": {
+            "php": "7.4.33"
+        },
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "lint": "find . -path ./vendor -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l",
+        "phpcs": "phpcs"
     }
 }

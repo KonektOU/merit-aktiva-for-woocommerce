@@ -10,7 +10,7 @@ namespace Konekt\WooCommerce\Merit_Aktiva;
 
 defined( 'ABSPATH' ) or exit;
 
-use SkyVerge\WooCommerce\PluginFramework\v6_2_4 as Framework;
+use SkyVerge\WooCommerce\PluginFramework\v6_2_5 as Framework;
 
 /**
  * @since 1.0.0

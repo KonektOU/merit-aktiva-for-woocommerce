@@ -33,7 +33,7 @@ class Konekt_WC_Merit_Aktiva {
 	const MINIMUM_WC_VERSION = '5.0';
 
 	/** SkyVerge plugin framework version used by this plugin */
-	const FRAMEWORK_VERSION = '6.2.4';
+	const FRAMEWORK_VERSION = '6.2.5';
 
 	/** the plugin name, for displaying notices */
 	const PLUGIN_NAME = 'Merit Aktiva for WooCommerce';
