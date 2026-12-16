@@ -1,10 +1,11 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Merit Aktiva for WooCommerce\n"
-"POT-Creation-Date: 2020-10-07 12:28+0300\n"
-"PO-Revision-Date: 2020-10-07 12:30+0300\n"
+"Report-Msgid-Bugs-To: https://konekt.ee\n"
+"POT-Creation-Date: 2026-12-16T08:46:14+00:00\n"
+"PO-Revision-Date: 2026-12-16 12:00+0200\n"
 "Last-Translator: \n"
-"Language-Team: \n"
+"Language-Team: Estonian\n"
 "Language: et\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -15,271 +16,556 @@ msgstr ""
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: merit-aktiva-for-woocommerce.php\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
-"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
-"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 "X-Poedit-SearchPathExcluded-1: vendor\n"
 
-#: includes/API.php:229
+#. Plugin Name of the plugin
+#: merit-aktiva-for-woocommerce.php:3
+msgid "Merit Aktiva for WooCommerce"
+msgstr "Merit Aktiva for WooCommerce"
+
+#. Plugin URI of the plugin
+#: merit-aktiva-for-woocommerce.php:4
+msgid "https://konekt.ee/merit-aktiva-for-woocommerce"
+msgstr "https://konekt.ee/merit-aktiva-for-woocommerce"
+
+#. Description of the plugin
+#: merit-aktiva-for-woocommerce.php:5 includes/Integration.php:43
+msgid "Supercharge your WooCommerce with Merit Aktiva integration for seamless orders data exchange."
+msgstr "Ühenda WooCommerce Merit Aktivaga, et tellimuste andmed liiguksid sujuvalt."
+
+#. Author of the plugin
+#: merit-aktiva-for-woocommerce.php:6
+msgid "Konekt"
+msgstr "Konekt"
+
+#. Author URI of the plugin
+#: merit-aktiva-for-woocommerce.php:7
+msgid "https://konekt.ee"
+msgstr "https://konekt.ee"
+
+#: includes/API.php:442
 #, php-format
-msgid "Created invoice with ID %s. Customer ID is %s."
-msgstr ""
+msgid "Created refund invoice nr. %s with ID %s. Customer ID is %s."
+msgstr "Loodud kreeditarve nr %s, ID %s. Kliendi ID on %s."
 
-#: includes/API.php:243
+#: includes/API.php:444
+#, php-format
+msgid "Created invoice no. %s with ID %s. Customer ID is %s."
+msgstr "Loodud arve nr %s, ID %s. Kliendi ID on %s."
+
+#: includes/API.php:472
 msgid "Invoice generation failed."
-msgstr ""
+msgstr "Arve koostamine ebaõnnestus."
 
-#: includes/Integration.php:26
+#: includes/Integration.php:42 includes/Orders.php:333
 msgid "Merit Aktiva"
-msgstr ""
+msgstr "Merit Aktiva"
 
-#. Description of the plugin/theme
-#: includes/Integration.php:27
-msgid ""
-"Supercharge your WooCommerce with Merit Aktiva integration for seamless "
-"orders data exchange."
-msgstr ""
+#: includes/Integration.php:174
+msgid "General"
+msgstr "Üldine"
 
-#: includes/Integration.php:54
+#: includes/Integration.php:277
 msgid "API configuration"
-msgstr ""
+msgstr "API seadistus"
 
-#: includes/Integration.php:59
+#: includes/Integration.php:282
 msgid "Localization"
-msgstr ""
+msgstr "Riik"
 
-#: includes/Integration.php:62
+#: includes/Integration.php:285 includes/Setup_Wizard.php:79
 msgid "Estonian"
-msgstr ""
+msgstr "Eesti"
 
-#: includes/Integration.php:63
+#: includes/Integration.php:286 includes/Setup_Wizard.php:80
 msgid "Finnish"
-msgstr ""
+msgstr "Soome"
 
-#: includes/Integration.php:64
+#: includes/Integration.php:287 includes/Setup_Wizard.php:81
 msgid "Polish"
-msgstr ""
+msgstr "Poola"
 
-#: includes/Integration.php:69
+#: includes/Integration.php:292 includes/Setup_Wizard.php:91
 msgid "API ID"
-msgstr ""
+msgstr "API ID"
 
-#: includes/Integration.php:75
+#: includes/Integration.php:298 includes/Setup_Wizard.php:101
 msgid "API key"
-msgstr ""
+msgstr "API võti"
 
-#: includes/Integration.php:82
+#: includes/Integration.php:305
 msgid "Invoices configuration"
-msgstr ""
+msgstr "Arvete seadistus"
 
-#: includes/Integration.php:87
+#: includes/Integration.php:310 includes/Setup_Wizard.php:192
 msgid "Invoices"
-msgstr ""
+msgstr "Arved"
 
-#: includes/Integration.php:91
+#: includes/Integration.php:314
 msgid "Allow sending invoices to Merit Aktiva"
-msgstr ""
+msgstr "Luba arvete saatmine Merit Aktivasse"
 
-#: includes/Integration.php:95
+#: includes/Integration.php:318
 msgid "Order status"
-msgstr ""
+msgstr "Tellimuse olek"
 
-#: includes/Integration.php:99
-msgid "Processing"
-msgstr ""
-
-#: includes/Integration.php:100
-msgid "Completed"
-msgstr ""
-
-#: includes/Integration.php:102
+#: includes/Integration.php:325
 msgid "This determines which order status is needed to be sent to Merit Aktiva"
-msgstr ""
+msgstr "Millises olekus tellimus saadetakse Merit Aktivasse"
 
-#: includes/Integration.php:106
+#: includes/Integration.php:329
+msgid "Sync on-hold"
+msgstr "Sünkroniseeri ootel tellimused"
+
+#: includes/Integration.php:333
+msgid "Sync orders with on-hold status."
+msgstr "Sünkroniseeri ka ootel olekuga tellimused."
+
+#: includes/Integration.php:337
+msgid "Delete cancelled"
+msgstr "Kustuta tühistatud"
+
+#: includes/Integration.php:341
+msgid "Delete invoices if order is marked as cancelled."
+msgstr "Kustuta arve, kui tellimus tühistatakse."
+
+#: includes/Integration.php:345
 msgid "Shipping SKU"
-msgstr ""
+msgstr "Transpordi artiklikood"
 
-#: includes/Integration.php:112
-msgid "Payment method name"
-msgstr ""
+#: includes/Integration.php:351
+msgid "Giftcard SKU"
+msgstr "Kinkekaardi artiklikood"
 
-#: includes/Integration.php:115
-msgid ""
-"This will override the payment method title from WooCommerce. Leave empty "
-"for WooCommerce title."
-msgstr ""
+#: includes/Integration.php:354
+msgid "If order contains coupon with e-giftcard, then the coupon row will use this SKU."
+msgstr "Kui tellimuses on e-kinkekaardi kupong, kasutatakse kupongi real seda artiklikoodi."
 
-#: includes/Integration.php:120
+#: includes/Integration.php:359
 msgid "Stock management configuration"
-msgstr ""
+msgstr "Laoseisu seadistus"
 
-#: includes/Integration.php:125
+#: includes/Integration.php:364
 msgid "Stock management"
-msgstr ""
+msgstr "Laoseis"
 
-#: includes/Integration.php:129
+#: includes/Integration.php:368
 msgid "Allow syncing product stock with Merit Aktiva"
-msgstr ""
+msgstr "Luba laoseisu sünkroniseerimine Merit Aktivaga"
 
-#: includes/Integration.php:133
+#: includes/Integration.php:372
 msgid "Primary warehouse ID"
-msgstr ""
+msgstr "Peamise lao ID"
 
-#: includes/Integration.php:139
+#: includes/Integration.php:378
+msgid "Refund warehouse ID"
+msgstr "Tagastuste lao ID"
+
+#: includes/Integration.php:381
+msgid "All refunded products will be redirected there."
+msgstr "Kõik tagastatud tooted suunatakse sellesse lattu."
+
+#: includes/Integration.php:385
 msgid "Warehouses"
 msgstr "Laod"
 
-#: includes/Integration.php:142
-msgid ""
-"Warehouses IDs that will be used, each warehouse ID on new line. ID "
-"separated by colon, second half is title, for example 1:Main warehouse"
-msgstr ""
+#: includes/Integration.php:388
+msgid "Warehouses IDs that will be used, each warehouse ID on new line. ID separated by colon, second half is title, for example 1:Main warehouse"
+msgstr "Kasutatavate ladude ID-d, iga ladu eraldi real. ID järel koolon ja lao nimi, näiteks 1:Põhiladu"
 
-#: includes/Integration.php:146
+#: includes/Integration.php:392
 msgid "Stock location tab"
-msgstr ""
+msgstr "Laoseisu sakk"
 
-#: includes/Integration.php:150
-msgid ""
-"Adds custom product tab to show product availability by warehouse. Only with "
-"multiple warehouses."
-msgstr ""
+#: includes/Integration.php:396
+msgid "Adds custom product tab to show product availability by warehouse. Only with multiple warehouses."
+msgstr "Lisab tootelehele saki, mis näitab saadavust ladude kaupa. Ainult mitme lao korral."
 
-#: includes/Integration.php:155
+#: includes/Integration.php:400
+msgid "Check stock status on checkout"
+msgstr "Kontrolli laoseisu kassas"
+
+#: includes/Integration.php:404
+msgid "Makes additional requests via API to check for latest stock status information."
+msgstr "Teeb API kaudu lisapäringuid, et kontrollida värskeimat laoseisu."
+
+#: includes/Integration.php:409
 msgid "Product configuration"
-msgstr ""
+msgstr "Toodete seadistus"
 
-#: includes/Integration.php:160
+#: includes/Integration.php:414
 msgid "Products"
-msgstr ""
+msgstr "Tooted"
 
-#: includes/Integration.php:164
+#: includes/Integration.php:418
 msgid "Allow syncing product data with Merit Aktiva"
-msgstr ""
+msgstr "Luba tooteandmete sünkroniseerimine Merit Aktivaga"
 
-#: includes/Integration.php:169
+#: includes/Integration.php:422 includes/Integration.php:490
+msgid "Create products"
+msgstr "Loo tooted"
+
+#: includes/Integration.php:426
+msgid "Allow creating products to Merit Aktiva."
+msgstr "Luba toodete loomine Merit Aktivasse."
+
+#: includes/Integration.php:431
 msgid "Advanced configuration"
-msgstr ""
+msgstr "Täpsemad seaded"
 
-#: includes/Integration.php:174
+#: includes/Integration.php:436
 msgid "Stock refresh rate"
-msgstr ""
+msgstr "Laoseisu uuendamise sagedus"
 
-#: includes/Integration.php:177
+#: includes/Integration.php:439
 msgid "How often (in minutes) product stock is fetched from API?"
-msgstr ""
+msgstr "Kui tihti (minutites) laoseisu API-st küsitakse?"
 
-#: includes/Integration.php:181
+#: includes/Integration.php:443
 msgid "Product refresh rate"
-msgstr ""
+msgstr "Tooteandmete uuendamise sagedus"
 
-#: includes/Integration.php:184
+#: includes/Integration.php:446
 msgid "How often (in days) product data is fetched from API?"
-msgstr ""
+msgstr "Kui tihti (päevades) tooteandmeid API-st küsitakse?"
 
-#: includes/Integration.php:191
+#: includes/Integration.php:450
+msgid "Pause sync"
+msgstr "Peata sünkroniseerimine"
+
+#: includes/Integration.php:454
+msgid "Sync will be paused when this is checked."
+msgstr "Kui see on märgitud, on sünkroniseerimine peatatud."
+
+#: includes/Integration.php:458
+msgid "Sync method"
+msgstr "Sünkroniseerimise viis"
+
+#: includes/Integration.php:462
+msgid "Cron twice daily"
+msgstr "Cron kaks korda päevas"
+
+#: includes/Integration.php:463
+msgid "Continuous"
+msgstr "Pidev"
+
+#: includes/Integration.php:464
+msgid "Relative"
+msgstr "Suhteline"
+
+#: includes/Integration.php:465
+msgid "On demand"
+msgstr "Vajadusel"
+
+#: includes/Integration.php:470
+msgid "Messages"
+msgstr "Teated"
+
+#: includes/Integration.php:474
+msgid "Save messages from API to order notes (privately)."
+msgstr "Salvesta API teated tellimuse privaatsetesse märkmetesse."
+
+#: includes/Integration.php:481
+msgid "Sync stock"
+msgstr "Sünkroniseeri laoseis"
+
+#: includes/Integration.php:483
+msgid "Manual sync for product stocks"
+msgstr "Toodete laoseisu käsitsi sünkroniseerimine"
+
+#: includes/Integration.php:485
+msgid "Sync now"
+msgstr "Sünkroniseeri kohe"
+
+#: includes/Integration.php:492
+msgid "Create products to Merit Aktiva that are missing"
+msgstr "Loo Merit Aktivasse puuduvad tooted"
+
+#: includes/Integration.php:494
+msgid "Create now"
+msgstr "Loo kohe"
+
+#: includes/Integration.php:500
 msgid "Taxes configuration"
-msgstr ""
+msgstr "Maksude seadistus"
 
-#: includes/Integration.php:196
+#: includes/Integration.php:505
 msgid "Taxes"
-msgstr ""
+msgstr "Maksud"
 
-#: includes/Integration.php:293
-msgid "Stock status"
-msgstr "Saadavus"
+#: includes/Integration.php:507
+msgid "Match all WooCommerce taxes with Merit Aktiva taxes. You can find TaxId from Merit Aktiva settings."
+msgstr "Seo kõik WooCommerce'i maksumäärad Merit Aktiva käibemaksudega. TaxId leiad Merit Aktiva seadetest."
 
-#: includes/Integration.php:375
-msgid "Tax ID"
-msgstr ""
+#: includes/Integration.php:511
+msgid "Zero tax account code"
+msgstr "Nullmääraga ridade konto"
 
-#: includes/Integration.php:376
-msgid "Comment"
-msgstr ""
+#: includes/Integration.php:513
+msgid "Invoice rows with zero tax rate will have this account code applied. If not set, then it is not used."
+msgstr "Nullmääraga arveridadele määratakse see konto. Kui see on tühi, ei kasutata seda."
 
-#: includes/Integration.php:377
-msgid "Matching tax"
-msgstr ""
+#: includes/Integration.php:517
+msgid "Payment methods"
+msgstr "Makseviisid"
 
-#: includes/Orders.php:62 includes/Shipping_Method.php:56
-#: templates/single-product/tabs/stock-status.php:10
-msgid "Warehouse"
-msgstr "Ladu"
+#: includes/Integration.php:519
+msgid "Map WooCommerce payment methods to Merit Aktiva banks."
+msgstr "Seo WooCommerce'i makseviisid Merit Aktiva pankadega."
 
-#: includes/Orders.php:75
-msgid "Submit order to Merit Aktiva"
-msgstr ""
+#: includes/Integration.php:596
+msgid "Product updated."
+msgstr "Toode uuendatud."
 
-#: includes/Integration.php
+#: includes/Integration.php:598
+msgid "Product update failed."
+msgstr "Toote uuendamine ebaõnnestus."
+
+#: includes/Integration.php:946
+#, php-format
+msgid "Updating warehouse \"%s\" data."
+msgstr "Uuendan lao „%s“ andmeid."
+
+#: includes/Integration.php:1003
+#, php-format
+msgid "Updating %s warehouse products."
+msgstr "Uuendan lao %s tooteid."
+
+#: includes/Integration.php:1061
+#, php-format
+msgid "Updated %d products, page %d of %d. Total products %d."
+msgstr "Uuendatud %d toodet, leht %d/%d. Tooteid kokku %d."
+
+#: includes/Integration.php:1075
+msgid "Finished product stock syncing."
+msgstr "Laoseisu sünkroniseerimine on lõppenud."
+
+#. translators: %s: error message from the HTTP request.
+#: includes/Integration.php:1378
+#, php-format
 msgid "Merit Aktiva could not be reached: %s"
 msgstr "Meritiga ei õnnestunud ühendust saada: %s"
 
-#: includes/Integration.php
+#. translators: 1: HTTP status code, 2: message from Merit Aktiva.
+#: includes/Integration.php:1383
+#, php-format
 msgid "Merit Aktiva refused the request (HTTP %1$d): %2$s"
 msgstr "Merit Aktiva keeldus päringust (HTTP %1$d): %2$s"
 
-#: includes/Integration.php
+#: includes/Integration.php:1392
 msgid "The Merit Aktiva account needs a PRO or Premium licence before the API can be used at all. Until it has one, no stock or invoice will be exchanged, however correct the keys are."
 msgstr "Merit Aktiva kontol peab API kasutamiseks olema PRO või Premium litsents. Enne seda ei vahetata ühtegi laoseisu ega arvet, ükskõik kui õiged võtmed on."
 
-#: includes/Integration.php
+#: includes/Integration.php:1394
 msgid "Check the API ID and API key on the settings screen, and that they belong to this Merit Aktiva account."
 msgstr "Kontrolli seadete lehel API ID-d ja API võtit ning seda, et need kuuluvad sellele Merit Aktiva kontole."
 
-#: includes/Integration.php
+#: includes/Integration.php:1396
 msgid "This is usually a network problem or Merit Aktiva being down; it is worth trying again shortly."
 msgstr "Tavaliselt on see võrguprobleem või on Merit Aktiva maas; tasub veidi hiljem uuesti proovida."
 
-#: includes/Integration.php
+#: includes/Integration.php:1402
 msgid "Open the Merit Aktiva settings"
 msgstr "Ava Merit Aktiva seaded"
 
-#. Plugin Name of the plugin/theme
-#: includes/Plugin.php:429
-msgid "Merit Aktiva for WooCommerce"
-msgstr ""
+#: includes/Integration.php:1460
+msgid "Stock status"
+msgstr "Saadavus"
 
-#: includes/Shipping_Method.php:19
+#: includes/Integration.php:1559
+msgid "Running product stock sync."
+msgstr "Laoseisu sünkroniseerimine käib."
+
+#: includes/Integration.php:1606
+#, php-format
+msgid "Found total of %d products, total of %d chunks"
+msgstr "Leitud kokku %d toodet, %d osas"
+
+#: includes/Integration.php:1618 includes/Integration.php:1619
+msgid "Did not find any products."
+msgstr "Ühtegi toodet ei leitud."
+
+#: includes/Integration.php:1634
+#, php-format
+msgid "Creating %d products, chunk %d of total %d."
+msgstr "Loon %d toodet, osa %d/%d."
+
+#: includes/Integration.php:1660
+msgid "End of this chunk."
+msgstr "Selle osa lõpp."
+
+#. translators: %d: number of products created in Merit Aktiva
+#: includes/Integration.php:1684
+#, php-format
+msgid "Created total of %d products."
+msgstr "Loodud kokku %d toodet."
+
+#: includes/Integration.php:1724
+msgid "Payment Method"
+msgstr "Makseviis"
+
+#: includes/Integration.php:1725
+msgid "Bank"
+msgstr "Pank"
+
+#: includes/Integration.php:1745 includes/Integration.php:1768
+msgid "Do not overwrite"
+msgstr "Ära kirjuta üle"
+
+#: includes/Integration.php:1765
+msgid "No payment"
+msgstr "Makseviisita"
+
+#: includes/Integration.php:1833
+msgid "WooCommerce Tax"
+msgstr "WooCommerce'i maks"
+
+#: includes/Integration.php:1834
+msgid "Tax rate slug"
+msgstr "Maksumäära lühinimi"
+
+#: includes/Integration.php:1835
+msgid "Rate"
+msgstr "Määr"
+
+#: includes/Integration.php:1836
+msgid "Tax ID"
+msgstr "Maksu ID"
+
+#: includes/Integration.php:1881
+msgid "0% tax"
+msgstr "0% maks"
+
+#: includes/Integration.php:2077
+msgid "Update data"
+msgstr "Uuenda andmeid"
+
+#: includes/Integration.php:2093
+msgid "Giftcard"
+msgstr "Kinkekaart"
+
+#: includes/Integration.php:2094
+msgid "Giftcards change the way discounts are calculated on the invoice."
+msgstr "Kinkekaart muudab, kuidas allahindlus arvel arvestatakse."
+
+#: includes/Orders.php:104 includes/Orders.php:334
+#: includes/Shipping_Method.php:67
+#: templates/single-product/tabs/stock-status.php:18
+msgid "Warehouse"
+msgstr "Ladu"
+
+#: includes/Orders.php:137
+msgid "Submit order to Merit Aktiva"
+msgstr "Saada tellimus Merit Aktivasse"
+
+#. translators: %s: Merit Aktiva invoice ID
+#: includes/Orders.php:228
+#, php-format
+msgid "Order cancelled. Deleted invoice with ID %s."
+msgstr "Tellimus tühistatud. Kustutatud arve ID-ga %s."
+
+#: includes/Orders.php:277
+msgid "Created payment."
+msgstr "Makse loodud."
+
+#: includes/Orders.php:514
+msgid "Show all orders"
+msgstr "Näita kõiki tellimusi"
+
+#: includes/Orders.php:516
+msgid "Merit Aktiva: Submitted"
+msgstr "Merit Aktiva: saadetud"
+
+#: includes/Orders.php:517
+msgid "Merit Aktiva: Not submitted"
+msgstr "Merit Aktiva: saatmata"
+
+#: includes/Orders.php:526
+msgid "Show all warehouses"
+msgstr "Näita kõiki ladusid"
+
+#: includes/Setup_Wizard.php:36
+msgid "Connect"
+msgstr "Ühendamine"
+
+#: includes/Setup_Wizard.php:43
+msgid "What to exchange"
+msgstr "Mida vahetada"
+
+#. translators: %1$s: opening link tag, %2$s: closing link tag.
+#: includes/Setup_Wizard.php:65
+#, php-format
+msgid "The keys come from Merit Aktiva itself, under Settings → General settings → API. %1$sMerit's own instructions%2$s explain where to find them."
+msgstr "Võtmed leiad Merit Aktivast endast: Seaded → Üldised seaded → API. %1$sMeriti juhend%2$s näitab, kust täpselt."
+
+#: includes/Setup_Wizard.php:76
+msgid "Merit Aktiva version"
+msgstr "Merit Aktiva versioon"
+
+#: includes/Setup_Wizard.php:112
+msgid "The keys are checked against Merit Aktiva before this step is accepted, so you will know here rather than later if something is wrong with them."
+msgstr "Enne selle sammu kinnitamist kontrollitakse võtmeid Merit Aktivas, nii et kui nendega on midagi valesti, saad sellest teada kohe, mitte hiljem."
+
+#: includes/Setup_Wizard.php:145
+msgid "Both the API ID and the API key are needed."
+msgstr "Vaja on nii API ID-d kui ka API võtit."
+
+#: includes/Setup_Wizard.php:186
+msgid "Each of these can be changed later, and each can be left off."
+msgstr "Igaüht neist saab hiljem muuta ja igaühe võib ka välja jätta."
+
+#: includes/Setup_Wizard.php:194
+msgid "Send invoices to Merit Aktiva. One is created when an order reaches the status chosen below."
+msgstr "Saada arved Merit Aktivasse. Arve luuakse, kui tellimus jõuab allpool valitud olekusse."
+
+#: includes/Setup_Wizard.php:208
+msgid "Invoice on order status"
+msgstr "Arve tellimuse olekul"
+
+#: includes/Setup_Wizard.php:222
+msgid "Stock levels"
+msgstr "Laoseisud"
+
+#: includes/Setup_Wizard.php:224
+msgid "Take stock levels from Merit Aktiva, matching products by SKU. Which warehouses to count is chosen on the settings screen."
+msgstr "Võta laoseisud Merit Aktivast, tooted seotakse artiklikoodi järgi. Milliseid ladusid arvestada, valid seadete lehel."
+
+#: includes/Setup_Wizard.php:232
+msgid "Product data"
+msgstr "Tooteandmed"
+
+#: includes/Setup_Wizard.php:234
+msgid "Take product data from Merit Aktiva: names and prices follow Merit rather than WooCommerce."
+msgstr "Võta tooteandmed Merit Aktivast: nimed ja hinnad tulevad Meritist, mitte WooCommerce'ist."
+
+#: includes/Setup_Wizard.php:265
+msgid "Warehouses, tax codes and payment methods are matched up on the settings screen: those lists come from Merit Aktiva, and they are worth going through before the first invoice is sent."
+msgstr "Laod, maksukoodid ja makseviisid seotakse seadete lehel. Need nimekirjad tulevad Merit Aktivast ja tasub üle vaadata enne esimese arve saatmist."
+
+#: includes/Setup_Wizard.php:280
+msgid "Finish the setup"
+msgstr "Lõpeta seadistamine"
+
+#: includes/Setup_Wizard.php:281
+msgid "Match warehouses, taxes and payment methods"
+msgstr "Seo laod, maksud ja makseviisid"
+
+#: includes/Shipping_Method.php:30
 msgid "Local pickup by Merit Aktiva"
-msgstr ""
+msgstr "Kohapealt järeletulemine (Merit Aktiva)"
 
-#: includes/Shipping_Method.php:20
-msgid ""
-"Allow local pickup by warehouse. For example, customer can pick up the order"
-msgstr ""
+#: includes/Shipping_Method.php:31
+msgid "Allow local pickup by warehouse. For example, customer can pick up the order"
+msgstr "Luba tellimuse järele tulemine lao kaupa. Näiteks saab klient tellimuse ise ära tuua"
 
-#: includes/Shipping_Method.php:49
-msgid "Title"
-msgstr ""
-
-#: includes/Shipping_Method.php:51
-msgid "This controls the title which the user sees during checkout."
-msgstr ""
-
-#: includes/Shipping_Method.php:52
-msgid "Local pickup"
-msgstr ""
-
-#: templates/single-product/tabs/stock-status-variable.php:14
+#: templates/single-product/tabs/stock-status-variable.php:22
 msgid "Variation"
-msgstr ""
+msgstr "Variatsioon"
 
-#: templates/single-product/tabs/stock-status-variable.php:15
-#: templates/single-product/tabs/stock-status.php:11
+#: templates/single-product/tabs/stock-status-variable.php:23
+#: templates/single-product/tabs/stock-status.php:19
 msgid "Stock count"
-msgstr ""
-
-#. Plugin URI of the plugin/theme
-msgid "https://konekt.ee/merit-aktiva-for-woocommerce"
-msgstr ""
-
-#. Author of the plugin/theme
-msgid "Konekt"
-msgstr ""
-
-#. Author URI of the plugin/theme
-msgid "https://konekt.ee"
-msgstr ""
+msgstr "Laoseis"

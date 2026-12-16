@@ -1680,6 +1680,7 @@ class Integration extends \WC_Integration {
 			$this->get_plugin()->log_action( sprintf( 'Could not create products: %s', print_r( $creation_errors, true ) ), 'create-products' );
 			$this->get_plugin()->add_notice( 'create-products', $creation_errors );
 		} else {
+			/* translators: %d: number of products created in Merit Aktiva */
 			$this->get_plugin()->add_notice( 'create-products', sprintf( __( 'Created total of %d products.', 'konekt-merit-aktiva' ), $total_products ) );
 		}
 	}
@@ -1761,7 +1762,7 @@ class Integration extends \WC_Integration {
 
 						<tr>
 							<td><?php echo $row_counter; ?>.</td>
-							<td><?php echo esc_html( __( 'No payment' ) ); ?></td>
+							<td><?php echo esc_html( __( 'No payment', 'konekt-merit-aktiva' ) ); ?></td>
 							<td>
 								<select name="<?php echo esc_attr( $field_key ); ?>[none]">
 									<option value="">- <?php esc_html_e( 'Do not overwrite', 'konekt-merit-aktiva' ) ?> -</option>

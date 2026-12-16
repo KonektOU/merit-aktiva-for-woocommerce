@@ -224,6 +224,7 @@ class Orders {
 				$this->get_plugin()->add_order_note(
 					$order,
 					sprintf(
+						/* translators: %s: Merit Aktiva invoice ID */
 						__( 'Order cancelled. Deleted invoice with ID %s.', 'konekt-merit-aktiva' ),
 						$external_id
 					)
