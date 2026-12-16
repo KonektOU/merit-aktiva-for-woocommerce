@@ -5,9 +5,17 @@
  * Description: Supercharge your WooCommerce with Merit Aktiva integration for seamless orders data exchange.
  * Author: Konekt
  * Author URI: https://konekt.ee
- * Version: 1.5.3
+ * Version: 1.6.0
  * Text Domain: konekt-merit-aktiva
  * Domain Path: /i18n/languages/
+ * Requires at least: 6.5
+ * Tested up to: 7.1
+ * Requires PHP: 7.4
+ * Requires Plugins: woocommerce
+ * WC requires at least: 8.0
+ * WC tested up to: 11.3
+ * License: GPLv3 or later
+ * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  *
  * @package Merit Aktiva for WooCommerce
  * @author  Konekt
@@ -27,10 +35,10 @@ class Konekt_WC_Merit_Aktiva {
 	const MINIMUM_PHP_VERSION = '7.4';
 
 	/** minimum WordPress version required by this plugin */
-	const MINIMUM_WP_VERSION = '4.4';
+	const MINIMUM_WP_VERSION = '6.5';
 
 	/** minimum WooCommerce version required by this plugin */
-	const MINIMUM_WC_VERSION = '5.0';
+	const MINIMUM_WC_VERSION = '8.0.0';
 
 	/** SkyVerge plugin framework version used by this plugin */
 	const FRAMEWORK_VERSION = '6.2.5';
