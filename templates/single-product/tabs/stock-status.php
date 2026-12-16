@@ -1,4 +1,12 @@
 <?php
+/**
+ * Merit Aktiva warehouse stock table.
+ *
+ * @package Merit Aktiva for WooCommerce
+ */
+
+defined( 'ABSPATH' ) || exit;
+
 if ( empty( $quantities ) ) {
 	return;
 }
@@ -14,8 +22,8 @@ if ( empty( $quantities ) ) {
 	<tbody>
 		<?php foreach ( $quantities as $quantity ) : ?>
 			<tr>
-				<td><?php esc_html_e( $quantity['location_title'] ); ?></td>
-				<td><?php esc_html_e( wc_stock_amount( $quantity['quantity'] ) ); ?></td>
+				<td><?php echo esc_html( $quantity['location_title'] ); ?></td>
+				<td><?php echo esc_html( wc_stock_amount( $quantity['quantity'] ) ); ?></td>
 			</tr>
 		<?php endforeach; ?>
 	</tbody>
