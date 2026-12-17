@@ -199,36 +199,7 @@ class API extends Framework\SV_WC_API_Base {
 				'Price'    => round( ( $order_item->get_total( 'edit' ) ) / $quantity, 7 ),
 			];
 
-			$item_taxes = $order_item->get_taxes();
-
-			foreach ( $item_taxes['total'] as $tax_id => $amount ) {
-				$tax_code = $this->integration->get_matching_tax_code( null, $tax_id );
-
-				if ( $tax_code ) {
-					$order_row['TaxId'] = $tax_code;
-
-					break;
-				}
-			}
-
-			if ( empty( $order_row['TaxId'] ) && 'inherit' === $order_item->get_tax_class() ) {
-				$order_row['TaxId'] = $this->integration->get_matching_tax_code( '' );
-			}
-
-			// 'edit' throughout: the stored figure is what an invoice is made
-			// of, and the view context puts it through display filters that a
-			// tax-display or currency plugin is entitled to change.
-			if ( ( $order_item->get_total( 'edit' ) > 0 || ( $refund && abs( $refund->get_total( 'edit' ) ) > 0 ) ) && $order_item->get_total_tax( 'edit' ) == 0 ) {
-				$order_row['TaxId'] = $this->integration->get_matching_tax_code( 0 );
-
-				if ( ! empty( $account_code = $this->integration->get_option( 'zero_tax_account_code', null ) ) ) {
-					$order_row['GLAccountCode'] = $account_code;
-				}
-			}
-
-			if ( empty( $order_row['TaxId'] ) && $order_item->get_total_tax( 'edit' ) >= 0 ) {
-				$order_row['TaxId'] = $this->integration::DEFAULT_ESTONIAN_TAX_ID;
-			}
+			$order_row = array_merge( $order_row, $this->get_row_tax( $order, $order_item, $refund ) );
 
 			if ( is_callable( array( $order_item, 'get_product' ) ) ) {
 
@@ -332,7 +303,7 @@ class API extends Framework\SV_WC_API_Base {
 
 			$order_items[] = $order_row;
 			$tax_items[]   = [
-				'TaxId'  => $order_row['TaxId'],
+				'TaxId'  => $order_row['TaxId'] ?? '',
 				'Amount' => $this->format_number( abs( $order_item->get_total_tax( 'edit' ) ) ),
 			];
 		}
@@ -831,6 +802,112 @@ class API extends Framework\SV_WC_API_Base {
 		return empty( $request ) ? null : $request->response_data;
 	}
 
+
+
+	/**
+	 * The Merit tax of one invoice row, and the account a zero-rated row is
+	 * booked to.
+	 *
+	 * A rate matched up on the settings screen wins. Without one, the row's
+	 * own rate finds the Merit tax: for a credit note as much as for an
+	 * invoice. The rows of a credit note carry negative tax, which no branch
+	 * here used to accept, so they went to Merit with no tax at all and Merit
+	 * refused the credit note.
+	 *
+	 * @param \WC_Order             $order      The order the invoice is for.
+	 * @param \WC_Order_Item        $order_item Line, shipping or fee item.
+	 * @param \WC_Order_Refund|null $refund     The refund a credit note is made for.
+	 *
+	 * @return array TaxId, and GLAccountCode where one applies.
+	 */
+	protected function get_row_tax( $order, $order_item, $refund = null ) {
+		$row       = [];
+		$taxes     = $order_item->get_taxes();
+		$taxes     = isset( $taxes['total'] ) ? (array) $taxes['total'] : [];
+		$total_tax = (float) $order_item->get_total_tax( 'edit' );
+
+		foreach ( $taxes as $tax_id => $amount ) {
+			$tax_code = $this->integration->get_matching_tax_code( null, $tax_id );
+
+			if ( $tax_code ) {
+				$row['TaxId'] = $tax_code;
+
+				break;
+			}
+		}
+
+		if ( empty( $row['TaxId'] ) && 'inherit' === $order_item->get_tax_class() && ( $tax_code = $this->integration->get_matching_tax_code( '' ) ) ) {
+			$row['TaxId'] = $tax_code;
+		}
+
+		// 'edit' throughout: the stored figure is what an invoice is made
+		// of, and the view context puts it through display filters that a
+		// tax-display or currency plugin is entitled to change.
+		if ( ( $order_item->get_total( 'edit' ) > 0 || ( $refund && abs( $refund->get_total( 'edit' ) ) > 0 ) ) && 0.0 === $total_tax ) {
+			$row['TaxId'] = $this->integration->get_matching_tax_code( 0 ) ?: $this->integration->get_merit_tax_id_for_rate( 0 );
+
+			if ( ! empty( $account_code = $this->integration->get_option( 'zero_tax_account_code', null ) ) ) {
+				$row['GLAccountCode'] = $account_code;
+			}
+		}
+
+		if ( empty( $row['TaxId'] ) ) {
+			$rate = $this->get_row_tax_rate( $order, $order_item, $taxes );
+
+			if ( null !== $rate ) {
+				$row['TaxId'] = $this->integration->get_merit_tax_id_for_rate( $rate );
+
+				if ( empty( $row['TaxId'] ) ) {
+					$this->get_plugin()->log( sprintf( 'No Merit Aktiva tax for %s%% VAT on order %s. Match the rate on the settings screen.', $rate, $order->get_id() ) );
+				}
+			}
+		}
+
+		if ( empty( $row['TaxId'] ) ) {
+			unset( $row['TaxId'] );
+		}
+
+		return $row;
+	}
+
+
+	/**
+	 * The VAT rate of one row, in percent.
+	 *
+	 * From the order's own tax line where there is one - that is the rate the
+	 * order was charged at, whatever the shop's rates have become since - and
+	 * otherwise worked out from the row's amounts.
+	 *
+	 * @param \WC_Order      $order      The order.
+	 * @param \WC_Order_Item $order_item The row.
+	 * @param array          $taxes      The row's taxes, rate id => amount.
+	 *
+	 * @return float|null
+	 */
+	protected function get_row_tax_rate( $order, $order_item, array $taxes ) {
+
+		foreach ( $taxes as $tax_id => $amount ) {
+			if ( 0.0 === (float) $amount ) {
+				continue;
+			}
+
+			foreach ( $order->get_items( 'tax' ) as $tax_item ) {
+				if ( (int) $tax_item->get_rate_id() === (int) $tax_id && null !== $tax_item->get_rate_percent() ) {
+					return (float) $tax_item->get_rate_percent();
+				}
+			}
+		}
+
+		$total = abs( (float) $order_item->get_total( 'edit' ) );
+
+		if ( 0.0 === $total ) {
+			return null;
+		}
+
+		// Amounts are rounded to the cent, so the rate they give is near the
+		// real one rather than equal to it; VAT rates are whole or half percents.
+		return round( abs( (float) $order_item->get_total_tax( 'edit' ) ) / $total * 200 ) / 2;
+	}
 
 	/**
 	 * Format number

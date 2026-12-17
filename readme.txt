@@ -47,6 +47,8 @@ The plugin supports WooCommerce's High-Performance Order Storage (HPOS) and the 
 * Warehouse names and stock counts on the product page are no longer passed through translation.
 * The setup wizard is built at init.
 * Fix: the plugin built a second copy of its integration on every request, so admin notices, the coupon gift card option and settings saves ran twice, and invoices or credit notes could be sent to Merit twice.
+* Fix: a rate not matched up on the settings screen fell back to a fixed Merit tax id of 20% VAT. The Merit tax is now found by the row's own rate, from the account's own list, and the settings screen offers that tax for every rate not yet matched.
+* Fix: credit notes for refunds that carried tax went to Merit with no tax on their rows, and Merit refused them.
 
 = 1.5.3 =
 * The setup wizard's dropdowns sit under their labels.

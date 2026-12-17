@@ -22,18 +22,6 @@ class Integration extends \WC_Integration {
 
 
 	/**
-	 * Default VAT rate ID
-	 */
-	const DEFAULT_ESTONIAN_TAX_ID = 'b9b25735-6a15-4d4e-8720-25b254ae3d21';
-
-
-	/**
-	 * Default zero tax ID
-	 */
-	const DEFAULT_ZERO_TAX_ID = '973a4395-665f-47a6-a5b6-5384dd24f8d0';
-
-
-	/**
 	 * Integration constructor
 	 */
 	public function __construct() {
@@ -1852,7 +1840,9 @@ class Integration extends \WC_Integration {
 							<?php
 							$row_counter++;
 
-							$value = $values[$wc_tax_id] ?? false;
+							// Not matched up yet: offer the Merit tax of the same rate, rather
+							// than whichever Merit happens to list first.
+							$value = $values[$wc_tax_id] ?? $this->get_merit_tax_id_for_rate( $wc_tax['rate'] );
 							?>
 
 							<tr>
@@ -1884,7 +1874,7 @@ class Integration extends \WC_Integration {
 							<td>
 								<select name="<?php echo esc_attr( $field_key ); ?>[none]">
 									<?php foreach ( $this->get_taxes() as $tax_rate ) : ?>
-										<option value="<?php echo esc_attr( $tax_rate->Id ); ?>" <?php selected( $values['none'] ?? self::DEFAULT_ZERO_TAX_ID, $tax_rate->Id ); ?>><?php echo esc_html( $tax_rate->Name ); ?> (<?php echo esc_html( $tax_rate->Code ); ?>, <?php echo esc_html( $tax_rate->TaxPct ); ?>%, <?php echo esc_html( $tax_rate->Id ); ?>)</option>
+										<option value="<?php echo esc_attr( $tax_rate->Id ); ?>" <?php selected( $values['none'] ?? $this->get_merit_tax_id_for_rate( 0 ), $tax_rate->Id ); ?>><?php echo esc_html( $tax_rate->Name ); ?> (<?php echo esc_html( $tax_rate->Code ); ?>, <?php echo esc_html( $tax_rate->TaxPct ); ?>%, <?php echo esc_html( $tax_rate->Id ); ?>)</option>
 									<?php endforeach; ?>
 								</select>
 							</td>
@@ -2007,14 +1997,65 @@ class Integration extends \WC_Integration {
 				return $current_taxes[ $tax_rate_id ];
 			}
 			elseif ( 'none' === $tax_rate_id ) {
-				return self::DEFAULT_ZERO_TAX_ID;
+				return $this->get_merit_tax_id_for_rate( 0 ) ?: false;
 			}
 		}
-		else {
-			return self::DEFAULT_ESTONIAN_TAX_ID;
+
+		// Not matched up on the settings screen. There used to be a fixed
+		// Merit tax id here, of 20% VAT: Estonia's rate until 2024, and on any
+		// account where that id meant something at all. The caller now finds
+		// the Merit tax of the row's own rate instead.
+		return false;
+	}
+
+
+	/**
+	 * The Merit tax for a VAT rate, from the account's own list of taxes.
+	 *
+	 * Of the active taxes that are not another country's, with this rate:
+	 * the one whose code is the rate itself ("24%", "25,5%"), and of those the
+	 * one whose name starts with it - "24% käibemaks" rather than "xKäibemaks
+	 * EL püsivas tegevuskohas", "0% käibemaks" rather than goods exported.
+	 * Merit's ids differ from account to account, so none is assumed.
+	 *
+	 * @param float|string $rate Rate in percent, as WooCommerce stores it.
+	 *
+	 * @return string|null Merit tax id, or null when the account has none for it.
+	 */
+	public function get_merit_tax_id_for_rate( $rate ) {
+		$rate       = (float) $rate;
+		$best       = null;
+		$best_score = -1;
+
+		foreach ( $this->get_taxes() as $tax ) {
+
+			if ( ! is_object( $tax ) || empty( $tax->Id ) || ! isset( $tax->TaxPct ) || ! empty( $tax->NonActive ) || ! empty( $tax->CountryCode ) ) {
+				continue;
+			}
+
+			if ( abs( (float) $tax->TaxPct - $rate ) > 0.0001 ) {
+				continue;
+			}
+
+			$code   = trim( (string) ( $tax->Code ?? '' ) );
+			$number = str_replace( ',', '.', rtrim( $code, '%' ) );
+			$score  = 0;
+
+			if ( '%' === substr( $code, -1 ) && is_numeric( $number ) && abs( (float) $number - $rate ) <= 0.0001 ) {
+				$score += 2;
+			}
+
+			if ( '' !== $code && 0 === strpos( trim( (string) ( $tax->Name ?? '' ) ), $code ) ) {
+				$score += 1;
+			}
+
+			if ( $score > $best_score ) {
+				$best       = (string) $tax->Id;
+				$best_score = $score;
+			}
 		}
 
-		return false;
+		return $best;
 	}
 
 
