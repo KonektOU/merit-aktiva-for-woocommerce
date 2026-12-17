@@ -123,11 +123,38 @@ class Plugin extends Framework\SV_WC_Plugin {
 			require_once( $this->get_plugin_path() . '/includes/Integration.php' );
 		}
 
+		// Asked for before WooCommerce built its list (see get_integration()):
+		// that instance is the integration, so WooCommerce is not given the
+		// class to build a second one from, and gets this one instead once
+		// its list exists.
+		if ( null !== $this->integration ) {
+			add_action( 'woocommerce_init', array( $this, 'hand_integration_to_woocommerce' ) );
+
+			return $integrations;
+		}
+
 		if ( ! in_array( self::INTEGRATION_CLASS, $integrations, true ) ) {
 			$integrations[ self::PLUGIN_ID ] = self::INTEGRATION_CLASS;
 		}
 
 		return $integrations;
+	}
+
+
+	/**
+	 * Put the integration made before WooCommerce built its own list into it.
+	 *
+	 * @internal
+	 *
+	 * @return void
+	 */
+	public function hand_integration_to_woocommerce() {
+
+		if ( null === $this->integration || empty( WC()->integrations ) ) {
+			return;
+		}
+
+		WC()->integrations->integrations[ $this->integration->id ] = $this->integration;
 	}
 
 
@@ -161,14 +188,26 @@ class Plugin extends Framework\SV_WC_Plugin {
 
 		if ( null === $this->integration ) {
 
-			$integrations = null === WC()->integrations ? [] : WC()->integrations->get_integrations();
+			$integrations = empty( WC()->integrations ) ? [] : WC()->integrations->get_integrations();
 			$integration  = self::INTEGRATION_CLASS;
 
-			if ( isset( $integrations[ self::PLUGIN_ID ] ) && $integrations[ self::PLUGIN_ID ] instanceof $integration ) {
+			// WooCommerce keys its integrations by their own id, merit_aktiva,
+			// not by the key the class was registered under. Looking it up by
+			// that key never found it, so every request built a second
+			// Integration - and each one hooks itself in from its constructor:
+			// notices, coupon fields and settings saves all ran twice, and once
+			// its orders were asked for, so did every invoice sent to Merit.
+			foreach ( $integrations as $candidate ) {
+				if ( $candidate instanceof $integration ) {
+					$this->integration = $candidate;
 
-				$this->integration = $integrations[ self::PLUGIN_ID ];
+					break;
+				}
+			}
 
-			} else {
+			// Asked for before WooCommerce built its list: this instance will
+			// be the one, and load_integration() hands it to WooCommerce.
+			if ( null === $this->integration ) {
 
 				$this->load_integration();
 

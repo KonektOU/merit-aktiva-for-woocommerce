@@ -46,6 +46,7 @@ The plugin supports WooCommerce's High-Performance Order Storage (HPOS) and the 
 * Estonian translation brought up to date with the settings and the setup wizard.
 * Warehouse names and stock counts on the product page are no longer passed through translation.
 * The setup wizard is built at init.
+* Fix: the plugin built a second copy of its integration on every request, so admin notices, the coupon gift card option and settings saves ran twice, and invoices or credit notes could be sent to Merit twice.
 
 = 1.5.3 =
 * The setup wizard's dropdowns sit under their labels.

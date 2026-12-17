@@ -13,3 +13,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $loader = require dirname( __DIR__ ) . '/vendor/autoload.php';
 $loader->addPsr4( 'Konekt\\WooCommerce\\Merit_Aktiva\\', dirname( __DIR__ ) . '/includes' );
+
+require __DIR__ . '/stubs.php';
